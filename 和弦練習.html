@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>和弦練習</title>
+<style>
+:root{--bg:#faf8f5;--fg:#222;--mut:#777;--card:#fff;--line:#ddd;--acc:#2f5d8a;--accfg:#fff;--warn:#b4532a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1c1e;--fg:#eee;--mut:#9a9a9a;--card:#26282b;--line:#44474c;--acc:#7fb0e0;--accfg:#10202f;--warn:#e8946a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1c1e;--fg:#eee;--mut:#9a9a9a;--card:#26282b;--line:#44474c;--acc:#7fb0e0;--accfg:#10202f;--warn:#e8946a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:1000px;padding:20px 12px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.nav b{font-size:17px;min-width:84px;text-align:center}
+.navr{margin-left:auto;display:flex;gap:8px}
+.grid{display:grid;gap:8px;align-items:start}
+.g1{grid-template-columns:1fr;max-width:360px}
+.g2{grid-template-columns:repeat(2,1fr);max-width:640px}
+.g3{grid-template-columns:repeat(3,1fr);max-width:820px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.big{font-size:16px;font-weight:700;line-height:1.35}
+.big span{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.ans{margin-top:2px;font-size:14px;font-weight:600;border-top:1px solid var(--line);padding-top:6px;overflow-wrap:anywhere}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 14px;border-radius:10px;cursor:pointer}
+button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+button.m{padding:3px 10px;font-size:13px;margin:2px 0}
+button.ab{width:100%;margin-top:8px;padding:11px 4px}
+button:disabled{opacity:.4;cursor:default}
+.more{text-align:center;margin:16px 0}
+svg{width:100%;height:auto;display:block}
+svg.defs{position:absolute;width:0;height:0;overflow:hidden}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.chip{text-align:left;padding:14px 12px;font-weight:600}
+.chip span{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:2px}
+.chip.on,.opt.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.grp{font-weight:700;margin:14px 0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.row .opt{min-width:46px}
+.hint{color:var(--mut);font-size:13px;margin:12px 0;line-height:1.6}
+.warn{color:var(--warn);font-size:13px;margin:8px 0}
+.btns2{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="gclef" d="M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z"/>
+<path id="fclef" d="M564 704Q582 704 594.5 691.0Q607 678 607.0 661.0Q607 644 593.0 631.0Q579 618 563 618Q521 618 521 663Q521 681 534.0 692.5Q547 704 564 704ZM607 469Q607 450 594.0 437.0Q581 424 564 424Q521 424 521 469Q521 485 533.5 498.0Q546 511 564.0 511.0Q582 511 594.5 497.0Q607 483 607 469ZM285 757Q366 757 421.0 701.5Q476 646 476 569Q476 531 465.5 495.0Q455 459 432.0 426.5Q409 394 386.0 367.0Q363 340 326.0 313.0Q289 286 264.0 267.5Q239 249 196.5 226.0Q154 203 135.5 193.5Q117 184 80 166L75 182Q76 183 102.0 200.0Q128 217 144.0 227.5Q160 238 191.5 263.0Q223 288 244.0 309.5Q265 331 291.5 363.5Q318 396 334.0 427.0Q350 458 361.5 498.0Q373 538 373 578Q373 735 262 735Q225 735 199.0 725.5Q173 716 161.5 702.0Q150 688 145.0 677.5Q140 667 140 659Q140 644 160 644Q168 644 179.0 647.5Q190 651 194 651Q221 651 239.0 634.0Q257 617 257 592Q257 563 235.0 544.0Q213 525 183 525Q144 525 119.0 548.0Q94 571 94 607Q94 673 150.5 715.0Q207 757 285 757Z"/>
+<path id="sharp" d="M365 24 319 6V-193L275 -209V-10L138 -63V-262L94 -279V-80L50 -96V0L94 17V262L50 245V341L94 358V589L138 606V376L275 429V659L319 675V446L365 464V366L319 348V104L365 122ZM275 88V332L138 279V34Z"/>
+<path id="flat" d="M222 441Q275 441 302.0 408.0Q329 375 329 317Q329 273 299.5 234.0Q270 195 192.5 117.0Q115 39 56 -34V783L99 802V402Q148 441 222 441ZM232 308Q232 373 183 373Q159 373 134.5 358.5Q110 344 99 319V87Q159 155 195.5 214.5Q232 274 232 308Z"/>
+<path id="dsharp" d="M328 232Q310 232 299.0 216.5Q288 201 288 178Q288 126 328 126H413V-7H276V78Q276 117 222 117Q200 117 184.0 105.0Q168 93 168 78V-7H37V126H122Q161 126 161 178Q161 201 149.5 216.5Q138 232 122 232H37V366H168V281Q168 263 184.0 251.5Q200 240 222 240Q276 240 276 281V366H413V232Z"/>
+<path id="dflat" d="M232 308Q232 373 183 373Q159 373 134.5 358.5Q110 344 99 319V87Q159 155 195.5 214.5Q232 274 232 308ZM462 308Q462 373 413 373Q389 373 364.5 358.5Q340 344 329 319V87Q389 155 425.5 214.5Q462 274 462 308ZM452 441Q505 441 532.0 408.0Q559 375 559 317Q559 273 529.5 234.0Q500 195 422.5 117.0Q345 39 286 -34V217Q270 197 192.0 117.0Q114 37 56 -34V783L99 802V402Q148 441 222 441Q261 441 286 423V783L329 802V402Q378 441 452 441Z"/>
+<path id="brace" d="M203 225Q203 206 171.5 148.5Q140 91 140 63Q140 8 230 -10L224 -24Q68 -16 68 86Q68 122 98.5 191.0Q129 260 129 267Q129 303 38 361V375Q129 433 129 468Q129 475 98.5 544.5Q68 614 68 649Q68 752 224 759L230 746Q140 726 140 674Q140 645 171.5 587.5Q203 530 203 512Q203 424 80 368Q203 312 203 225Z"/>
+</defs></svg>
+<main>
+<h1>和弦練習</h1>
+<div class="sub" id="sub"></div>
+<div id="app"></div>
+</main>
+<script>
+const L=['C','D','E','F','G','A','B'], NPC=[0,2,4,5,7,9,11];
+const TYPES={
+  maj7:{zh:'大七和弦',sym:'maj7',semi:[0,4,7,11]},
+  dom7:{zh:'屬七和弦',sym:'7',semi:[0,4,7,10]},
+  dim7:{zh:'減七和弦',sym:'dim7',semi:[0,3,6,9]},
+  hdim7:{zh:'半減七和弦',sym:'m7♭5',semi:[0,3,6,10]},
+  min7:{zh:'小七和弦',sym:'m7',semi:[0,3,7,10]},
+  aug7:{zh:'增七和弦',sym:'aug7',semi:[0,4,8,10]},
+  maj3:{zh:'大三和弦',sym:'',semi:[0,4,7]},
+  min3:{zh:'小三和弦',sym:'m',semi:[0,3,7]},
+  aug3:{zh:'增三和弦',sym:'aug',semi:[0,4,8]},
+  dim3:{zh:'減三和弦',sym:'dim',semi:[0,3,6]}
+};
+const TRI=['maj3','min3','aug3','dim3'], SEV=['maj7','dom7','dim7','hdim7','min7','aug7'];
+const TLIST=[...TRI,...SEV];
+// 音域：以「譜上的位置」計算（C4＝中央 C）；整個和弦的所有音都要落在範圍內
+const RANGES={
+  up:{lo:28,hi:42,mode:'treble',zh:'中央 C 往上兩個八度'},
+  down:{lo:14,hi:28,mode:'bass',zh:'中央 C 往下兩個八度'},
+  all:{lo:14,hi:42,mode:'grand',zh:'全部四個八度'}
+};
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const accPlain=a=>({'-2':'♭♭','-1':'♭','0':'','1':'♯','2':'×'})[a];
+const nm=n=>L[n.l]+accPlain(n.a);
+const pcOf=r=>(NPC[r.l]+r.a+12)%12;
+const qkey=(r,t)=>r.l+'_'+r.a+'_'+t;
+let hist=[],cur=0,actx=null,counts={},tc={};
+let nq=4,range='up';              // 設定畫面上目前的選擇
+let cfg={n:4,range:'up',types:TLIST.slice()};   // 開始出題時鎖定的設定
+
+const sel=new Set(TLIST);
+
+function spell(root,t,ro=4){
+  const semi=TYPES[t].semi, rootPc=NPC[root.l]+root.a;
+  return [0,2,4,6].slice(0,semi.length).map((s,i)=>{
+    const li=root.l+s, l=li%7, oct=ro+Math.floor(li/7);
+    let a=((rootPc+semi[i]-NPC[l])%12+12)%12; if(a>6)a-=12;
+    return {l,a,oct,midi:12*(oct+1)+NPC[l]+a};
+  });
+}
+
+/* ---------- 出題 ----------
+   一組 n 題（1～5）：前 ceil(n/2) 題為白鍵根音，其餘為有升降記號的根音（含 B♯、C♭、E♯、F♭）
+   - 同一組的和弦種類不重複
+   - 若同一組有 2 題帶升降記號的根音，一題用升、一題用降
+   - 挑題時優先選用量最少的題目，所以要把題庫輪過一遍才會重複 */
+const EASY=[0,1,2,3,4,5,6].map(l=>({l,a:0,t:TLIST}));
+const HSP=[{l:0,a:1},{l:1,a:-1},{l:1,a:1},{l:2,a:-1},{l:3,a:1},{l:4,a:-1},{l:4,a:1},{l:5,a:-1},{l:5,a:1},{l:6,a:-1},
+           {l:6,a:1},{l:0,a:-1},{l:2,a:1},{l:3,a:-1}];   // 最後四個：B♯、C♭、E♯、F♭
+const HARD=HSP.map(r=>({...r,t:TLIST.filter(t=>spell(r,t).every(n=>Math.abs(n.a)<=2))}));
+function perms(a){return a.length<2?[a]:a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[x,...p]))}
+function minPick(pool,t,exPc,pred){
+  const c=pool.filter(r=>r.t.includes(t)&&!exPc.has(pcOf(r))&&(!pred||pred(r)));
+  if(!c.length)return {r:null,cost:1e9};
+  let m=1e9;c.forEach(r=>m=Math.min(m,counts[qkey(r,t)]||0));
+  const best=c.filter(r=>(counts[qkey(r,t)]||0)===m);
+  return {r:best[rnd(best.length)],cost:m};
+}
+function pickOct(root,t,R){
+  const span=2*(TYPES[t].semi.length-1), opts=[];
+  for(let o=0;o<=8;o++){const p=o*7+root.l;if(p>=R.lo&&p+span<=R.hi)opts.push(o)}
+  return opts[rnd(opts.length)];
+}
+// 大三、小三都是簡單題：同時出現時，換掉其中一種（沒有替代的種類時才允許同時出現）
+function fixTriads(ch,ord){
+  if(!(ch.includes('maj3')&&ch.includes('min3')))return ch;
+  const rest=ord.filter(t=>!ch.includes(t)&&t!=='maj3'&&t!=='min3');
+  if(!rest.length)return ch;
+  const a=tc.maj3||0,b=tc.min3||0;
+  const drop=a>b?'maj3':a<b?'min3':(rnd(2)?'maj3':'min3');
+  return ch.map(t=>t===drop?rest[0]:t);
+}
+let lastTypes=null,lastPat='';
+// 產生一批 n 題；題目順序隨機（簡單與困難穿插，不一定從白鍵根音開始）
+function makeQs(n){
+  const S=cfg.types, R=RANGES[cfg.range];
+  const ne=Math.ceil(n/2), nh=n-ne;
+  const signs=nh===2?shuffle([1,-1]):null;
+  let opt=null;
+  for(let attempt=0;attempt<30&&!opt;attempt++){
+    const ord=attempt===0?shuffle(S).sort((a,b)=>(tc[a]||0)-(tc[b]||0)):shuffle(S);
+    const chosen=fixTriads(ord.slice(0,n),ord);        // 用量少的種類優先；種類不重複
+    for(const p of perms(chosen)){
+      let cost=Math.random()*0.9,ok=true;const items=[],used=new Set();
+      for(let i=0;i<n;i++){
+        const hard=i>=ne;
+        const pred=hard&&signs?(r=>Math.sign(r.a)===signs[i-ne]):null;
+        const m=minPick(hard?HARD:EASY,p[i],used,pred);
+        if(!m.r){ok=false;break}
+        used.add(pcOf(m.r));cost+=m.cost*100;items.push([m.r,p[i],hard?1:0]);
+      }
+      if(!ok)continue;
+      if(!opt||cost<opt.cost)opt={cost,items};
+    }
+  }
+  // 隨機排列題目順序；盡量避免同一位置與上一批出同種和弦
+  let best=null;
+  for(let k=0;k<10;k++){
+    const sh=shuffle(opt.items);
+    const pat=sh.map(it=>it[2]).join('');
+    // 同一位置同種和弦、以及和上一批相同的簡單/困難排列，都盡量避免
+    const same=(lastTypes?sh.reduce((a,it,i)=>a+(it[1]===lastTypes[i]?1:0),0):0)+(n>=3&&pat===lastPat?1:0);
+    if(!best||same<best.same)best={sh,same,pat};
+    if(same===0)break;
+  }
+  lastTypes=best.sh.map(it=>it[1]);lastPat=best.pat;
+  return best.sh.map(([r,t,hard])=>{
+    counts[qkey(r,t)]=(counts[qkey(r,t)]||0)+1;tc[t]=(tc[t]||0)+1;
+    const ro=pickOct(r,t,R);
+    return {root:r,t,hard,oct:ro,notes:spell(r,t,ro),mode:R.mode,shown:false};
+  });
+}
+function newSet(){hist.push({qs:makeQs(cfg.n)})}
+
+/* ---------- 五線譜（印刷體譜號與升降記號） ---------- */
+// 版面單位：一個間距＝16px，一個音階＝8px
+const NX=176, XL=16, XR=236;
+const GEO={treble:{h:196,t:146},bass:{h:184,b:120},grand:{h:338,t:146,b:274}};
+// 字型單位 → 像素。高音譜號：圈心對在第 2 線(G)；低音譜號：兩點夾在第 4 線(F)
+const KG=16/170, KF=16/193.5, KA=0.05;
+const GCLEF={xmin:120,yG:151}, FCLEF={xmin:75,yF:564.25};
+// 升降記號：右緣 xmax、與音符所在線/間對齊的中心 cy（字型單位）；以及上、下延伸量（px，供避免重疊）
+const ACC={
+  '1':{id:'sharp',xmax:365,cy:145,w:15.8,top:26.5,bot:21.2},
+  '-1':{id:'flat',xmax:329,cy:140,w:13.7,top:33.1,bot:8.7},
+  '2':{id:'dsharp',xmax:413,cy:180,w:18.8,top:9.3,bot:9.3},
+  '-2':{id:'dflat',xmax:559,cy:140,w:25.2,top:33.1,bot:8.7}
+};
+function accUse(a,xr,y){
+  const A=ACC[a];
+  return `<use href="#${A.id}" transform="translate(${(xr-KA*A.xmax).toFixed(2)},${(y+KA*A.cy).toFixed(2)}) scale(${KA},${-KA})"/>`;
+}
+function staff(notes,mode){
+  const G=GEO[mode], hasT=mode!=='bass', hasB=mode!=='treble';
+  const yT=p=>G.t-(p-30)*8, yB=p=>G.b-(p-18)*8;   // 高音：E4=30 為第1線；低音：G2=18 為第1線
+  const items=notes.map(n=>{
+    const p=n.oct*7+n.l, T=mode==='treble'||(mode==='grand'&&p>=28);
+    return {n,p,T,y:T?yT(p):yB(p)};
+  }).sort((u,v)=>u.y-v.y);
+  // 升降記號分欄：上下太近的放到左邊的下一欄
+  const cols=[];
+  items.forEach(it=>{
+    if(!it.n.a)return;
+    const A=ACC[it.n.a], lo=it.y-A.top, hi=it.y+A.bot;
+    let c=0;
+    while(cols[c]&&cols[c].some(([a,b])=>!(hi<=a-2||lo>=b+2)))c++;
+    (cols[c]=cols[c]||[]).push([lo,hi]);it.col=c;
+  });
+  const colW=[];
+  items.forEach(it=>{if(it.n.a)colW[it.col]=Math.max(colW[it.col]||0,ACC[it.n.a].w)});
+  const colR=[];let r=NX-14;
+  colW.forEach((w,c)=>{colR[c]=r;r-=w+3});
+  let s=`<svg viewBox="0 0 244 ${G.h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五線譜" fill="currentColor">`;
+  const line=(x1,x2,y,w=1.2)=>`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="${w}"/>`;
+  if(hasT){
+    for(let k=0;k<5;k++)s+=line(XL,XR,G.t-k*16);
+    const yG=yT(32);
+    s+=`<use href="#gclef" transform="translate(${(XL+6-KG*GCLEF.xmin).toFixed(2)},${(yG+KG*GCLEF.yG).toFixed(2)}) scale(${KG},${-KG})"/>`;
+  }
+  if(hasB){
+    for(let k=0;k<5;k++)s+=line(XL,XR,G.b-k*16);
+    const yF=yB(24);
+    s+=`<use href="#fclef" transform="translate(${(XL+6-KF*FCLEF.xmin).toFixed(2)},${(yF+KF*FCLEF.yF).toFixed(2)}) scale(${KF},${-KF})"/>`;
+  }
+  if(mode==='grand'){
+    const y1=G.t-64,y2=G.b,H=y2-y1,ky=H/783,kx=0.05;
+    s+=`<line x1="${XL}" x2="${XL}" y1="${y1}" y2="${y2}" stroke="currentColor" stroke-width="1.6"/>`;
+    s+=`<use href="#brace" transform="translate(${(XL-3-kx*230).toFixed(2)},${(y2-24*ky).toFixed(2)}) scale(${kx},${-ky.toFixed(4)})"/>`;
+  }
+  items.forEach(it=>{
+    const {p,T,y}=it;
+    // 加線
+    if(T){
+      for(let q=28;q>=p&&q>=0;q-=2)if(p<=28)s+=line(NX-16,NX+16,yT(q));
+      for(let q=40;q<=p;q+=2)s+=line(NX-16,NX+16,yT(q));
+    }else{
+      for(let q=16;q>=p;q-=2)s+=line(NX-16,NX+16,yB(q));
+      for(let q=28;q<=p;q+=2)s+=line(NX-16,NX+16,yB(q));
+    }
+    s+=`<ellipse cx="${NX}" cy="${y}" rx="9" ry="6.5" transform="rotate(-18 ${NX} ${y})"/>`;
+    if(it.n.a)s+=accUse(it.n.a,colR[it.col],y);
+  });
+  return s+'</svg>';
+}
+
+/* ---------- 音效 ---------- */
+function tone(midi,t0,dur){
+  const f=440*Math.pow(2,(midi-69)/12);
+  [1,2,3,4].forEach((h,i)=>{
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.value=f*h;
+    const v=[0.22,0.1,0.05,0.025][i];
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0008,t0+dur);
+    o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.05);
+  });
+}
+function play(src,i){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const t=actx.currentTime+0.05;
+    hist[cur].qs[i].notes.forEach(n=>tone(n.midi,t,3));
+  }catch(e){}
+}
+
+/* ---------- 畫面 ---------- */
+const typeLine=()=>TLIST.filter(t=>cfg.types.includes(t)).map(t=>TYPES[t].zh.replace('和弦','')).join('、');
+function cardHTML(q,i,src){
+  let h=`<div class="card" id="c${src}${i}"><div class="big">${i+1}. 根音 ${nm(q.root)}<span>${TYPES[q.t].zh}</span></div>${staff([q.notes[0]],q.mode)}`;
+  if(q.shown)h+=`<div class="ans">${nm(q.root)}${TYPES[q.t].sym}：${q.notes.map(nm).join(' ')}</div>${staff(q.notes,q.mode)}<button class="m" onclick="play('${src}',${i})">▶ 聽</button>`;
+  return h+`<button class="p ab" onclick="tg('${src}',${i})">${q.shown?'隱藏答案':'顯示答案'}</button></div>`;
+}
+function tg(src,i){
+  const q=hist[cur].qs[i];
+  q.shown=!q.shown;
+  document.getElementById('c'+src+i).outerHTML=cardHTML(q,i,src);
+}
+function go(d){
+  if(d>0&&cur===hist.length-1)newSet();
+  cur=Math.min(hist.length-1,Math.max(0,cur+d));
+  render();window.scrollTo(0,0);
+}
+function tog(t){if(sel.has(t))sel.delete(t);else sel.add(t);renderSetup()}
+function setAll(on){TLIST.forEach(t=>on?sel.add(t):sel.delete(t));renderSetup()}
+function setNq(n){nq=n;renderSetup()}
+function setRange(r){range=r;renderSetup()}
+function start(){
+  if(sel.size<nq)return;
+  cfg={n:nq,range,types:TLIST.filter(t=>sel.has(t))};
+  counts={};tc={};lastTypes=null;lastPat='';
+  hist=[];cur=0;newSet();render();
+}
+function resume(){render()}
+function renderSetup(){
+  document.getElementById('sub').textContent='請選擇出題方式';
+  const chips=g=>'<div class="chips">'+g.map(t=>`<button class="chip ${sel.has(t)?'on':''}" onclick="tog('${t}')">${sel.has(t)?'✓ ':''}${TYPES[t].zh}<span>C${TYPES[t].sym}</span></button>`).join('')+'</div>';
+  let h='<div class="grp">一次出幾題</div><div class="row">'+[1,2,3,4,5].map(n=>`<button class="opt ${nq===n?'on':''}" onclick="setNq(${n})">${n} 題</button>`).join('')+'</div>';
+  h+='<div class="grp">音域</div><div class="row">'+Object.keys(RANGES).map(k=>`<button class="opt ${range===k?'on':''}" onclick="setRange('${k}')">${RANGES[k].zh}</button>`).join('')+'</div>';
+  h+='<div class="grp">三和弦</div>'+chips(TRI)+'<div class="grp">七和弦</div>'+chips(SEV);
+  const need=nq, ok=sel.size>=need;
+  
+  if(!ok)h+=`<div class="warn">一次出 ${nq} 題，至少要選 ${need} 種和弦（目前 ${sel.size} 種）。</div>`;
+  h+=`<div class="btns2"><button onclick="setAll(true)">全選</button><button onclick="setAll(false)">全不選</button><button class="p" onclick="start()" ${ok?'':'disabled'}>開始出題</button>${hist.length?'<button onclick="resume()">回到考題</button>':''}</div>`;
+  document.getElementById('app').innerHTML=h;
+}
+function render(){
+  const H=hist[cur], n=H.qs.length;
+  document.getElementById('sub').textContent=`${n} 題｜${RANGES[cfg.range].zh}｜${typeLine()}`;
+  let h=`<div class="nav"><button onclick="go(-1)" ${cur===0?'disabled':''}>◀ 上一組</button><button class="p" onclick="go(1)">下一組 ▶</button><div class="navr"><button onclick="renderSetup()">更改選項</button></div></div>`;
+  h+=`<div class="grid g${n}">`+H.qs.map((q,i)=>cardHTML(q,i,'h')).join('')+'</div>';
+  document.getElementById('app').innerHTML=h;
+}
+renderSetup();
+</script>
+</body>
+</html>
